@@ -1,0 +1,446 @@
+# Feynman corpus manifest.
+#
+# This file is COMMITTED. The actual text content is NOT committed — sources are
+# downloaded into data/raw/ at ingest time (`make ingest`).
+#
+# Per chunk, the `year` is inherited from `year` here (or per-document for letters).
+# `era` is one of: manhattan, cornell-early, caltech-lectures, nobel-laureate,
+# qed-book, challenger, default.
+#
+# `author` must be "Feynman" for first-person voice — interview transcripts will be
+# split per-speaker at ingest where possible.
+
+sources:
+  # NOTE: feynmanlectures.caltech.edu is behind Cloudflare bot protection — automated
+  # HTTP fetches return 403. Whatever's already in data/raw/feynman-lectures-vol1.*.html
+  # from earlier successful fetches (94 chunks were ingested) is still in Chroma; future
+  # ingest runs will pick up any chapters present locally without re-fetching.
+  # The Lectures site has the cleanest text but lacks the spoken voice we're optimizing
+  # for; YouTube transcripts of his lectures and interviews carry the persona better.
+
+  - source_id: feynman-lectures-vol1
+    title: "The Feynman Lectures on Physics, Volume I"
+    source_type: lecture
+    year: 1963
+    era: caltech-lectures
+    author: Feynman
+    license: "free-online (Caltech)"
+    parser: html_local
+    # html_local: only parse files that already exist in data/raw/, do not refetch
+    local_pattern: "feynman-lectures-vol1.ch{ch:02d}.html"
+    chapter_count: 52
+    base_title: "The Feynman Lectures on Physics, Volume I"
+    url_base: "https://www.feynmanlectures.caltech.edu/I_toc.html"
+
+  - source_id: nobel-lecture-1965
+    title: "Nobel Lecture: The Development of the Space-Time View of QED"
+    source_type: speech
+    year: 1965
+    era: nobel-laureate
+    author: Feynman
+    license: "free-online (Nobel Foundation)"
+    parser: html
+    url: "https://www.nobelprize.org/prizes/physics/1965/feynman/lecture/"
+
+  - source_id: cargo-cult-science-1974
+    title: "Cargo Cult Science (Caltech commencement address)"
+    source_type: speech
+    year: 1974
+    era: nobel-laureate
+    author: Feynman
+    license: "free-online (Caltech)"
+    parser: html
+    url: "https://calteches.library.caltech.edu/51/2/CargoCult.htm"
+
+  - source_id: rogers-appendix-f-1986
+    title: "Rogers Commission Report — Appendix F (Feynman's Personal Observations)"
+    source_type: report
+    year: 1986
+    era: challenger
+    author: Feynman
+    license: "public-domain (NASA history)"
+    parser: html
+    url: "https://history.nasa.gov/rogersrep/v2appf.htm"
+
+  # User-supplied PDFs go here. Paths are relative to data/raw/.
+  # Uncomment and supply your legally-obtained copy.
+  #
+  # - source_id: surely-youre-joking
+  #   title: "Surely You're Joking, Mr. Feynman!"
+  #   source_type: book
+  #   year: 1985
+  #   era: qed-book
+  #   author: Feynman
+  #   license: "user-supplied"
+  #   parser: pdf
+  #   path: "books/surely-youre-joking.pdf"
+  #
+  # - source_id: what-do-you-care
+  #   title: "What Do You Care What Other People Think?"
+  #   source_type: book
+  #   year: 1988
+  #   era: challenger
+  #   author: Feynman
+  #   license: "user-supplied"
+  #   parser: pdf
+  #   path: "books/what-do-you-care.pdf"
+  #
+  # - source_id: qed-book
+  #   title: "QED: The Strange Theory of Light and Matter"
+  #   source_type: book
+  #   year: 1985
+  #   era: qed-book
+  #   author: Feynman
+  #   license: "user-supplied"
+  #   parser: pdf
+  #   path: "books/qed.pdf"
+
+  # YouTube transcripts. Tag speaker = Feynman where applicable.
+  # The ingester is resilient to videos that don't have transcripts or are removed —
+  # failures are logged and skipped.
+
+  - source_id: fun-to-imagine-bbc-1983
+    title: "Fun to Imagine (BBC 1983)"
+    source_type: interview
+    year: 1983
+    era: qed-book
+    author: Feynman
+    license: "transcript-fair-use"
+    parser: youtube
+    video_ids:
+      - "P1ww1IXRfTA"  # compilation
+      - "wMFPe-DwULM"  # Jiggling Atoms
+      - "EYPapE-3FRw"  # Fire
+      - "yIw_qQ5cBVo"  # Rubber Bands
+      - "MO0r930Sn_8"  # Trains
+      - "ITQTOJCKvSY"  # Mirrors
+      - "lkGGNzbWi-A"  # Magnets ("Why?" interview)
+
+  - source_id: pleasure-of-finding-things-out-1981
+    title: "The Pleasure of Finding Things Out (BBC Horizon 1981)"
+    source_type: interview
+    year: 1981
+    era: qed-book
+    author: Feynman
+    license: "transcript-fair-use"
+    parser: youtube
+    video_ids:
+      - "Bgaw9qe7DEE"
+      - "PgnFKM8tjyA"
+
+  - source_id: messenger-lectures-cornell-1964
+    title: "The Character of Physical Law (Messenger Lectures, Cornell 1964)"
+    source_type: lecture
+    year: 1964
+    era: caltech-lectures
+    author: Feynman
+    license: "transcript-fair-use"
+    parser: youtube
+    video_ids:
+      - "j3mhkYbznBk"  # 1. The Law of Gravitation
+      - "kd0xTfdt6qw"  # 2. The Relation of Mathematics to Physics
+      - "BWtgr5LfP9Q"  # 3. The Great Conservation Principles
+      - "1mNlyEYbAQY"  # 4. Symmetry in Physical Law
+      - "kqUR1RX1f6g"  # 5. The Distinction of Past and Future
+      - "uTyKf7KMQ9w"  # 6. Probability and Uncertainty
+      - "M9ZYEb0IVtY"  # 7. Seeking New Laws
+
+  - source_id: take-the-world-from-another-point-of-view-1972
+    title: "Take the World From Another Point of View (Yorkshire TV, 1972)"
+    source_type: interview
+    year: 1972
+    era: nobel-laureate
+    author: Feynman
+    license: "transcript-fair-use"
+    parser: youtube
+    video_ids:
+      - "0KmimDq4cSU"
+
+  - source_id: feynman-douglas-robb-lectures-1979
+    title: "Auckland QED Lectures (Douglas Robb Memorial Lectures, 1979)"
+    source_type: lecture
+    year: 1979
+    era: nobel-laureate
+    author: Feynman
+    license: "transcript-fair-use"
+    parser: youtube
+    video_ids:
+      - "FjHJ7FmV0M4"  # 1. Photons: Corpuscles of Light
+      - "eLQ2atfqk2c"  # 2. Fits of Reflection and Transmission
+      - "AT4uMy8gMs4"  # 3. Electrons and their Interactions
+      - "rZvgGekvHes"  # 4. New Queries
+
+  # Groq-transcribed Fun to Imagine clips (audio-direct transcription)
+  - source_id: fun-to-imagine-groq-transcripts
+    title: "Fun to Imagine (BBC 1983) — Audio Transcripts"
+    source_type: interview
+    year: 1983
+    era: qed-book
+    author: Feynman
+    license: "transcript-fair-use"
+    parser: transcript_local
+    directory: "../dataset_new/feynman_data/transcripts"
+    pattern: "*.txt"
+
+  - source_id: feynman-los-alamos-from-below
+    title: "Los Alamos from Below (1975)"
+    source_type: lecture
+    year: 1975
+    era: nobel-laureate
+    author: Feynman
+    license: "transcript-fair-use"
+    parser: youtube
+    video_ids:
+      - "uY-u1qyRM5w"
+
+  - source_id: feynman-computer-heuristics-1985
+    title: "Computer Heuristics Lecture (1985)"
+    source_type: lecture
+    year: 1985
+    era: qed-book
+    author: Feynman
+    license: "transcript-fair-use"
+    parser: youtube
+    video_ids:
+      - "EKWGGDXe5MA"
+
+  - source_id: feynman-quantum-mechanical-view-1983
+    title: "Quantum Mechanical View of Reality (1983)"
+    source_type: lecture
+    year: 1983
+    era: qed-book
+    author: Feynman
+    license: "transcript-fair-use"
+    parser: youtube
+    video_ids:
+      - "ZcpwnozMh2U"
+      - "72us6pnbEvE"
+      - "jcKIzFhPj70"
+      - "VJsVFHeCsos"
+
+  - source_id: feynman-last-journey-1988
+    title: "Feynman's Last Journey (1988)"
+    source_type: interview
+    year: 1988
+    era: challenger
+    author: Feynman
+    license: "transcript-fair-use"
+    parser: youtube
+    video_ids:
+      - "hHG8io5qIBo"
+
+  - source_id: feynman-wikipedia
+    title: "Richard Feynman (Wikipedia)"
+    source_type: article
+    year: 1988
+    era: default
+    author: Wikipedia
+    license: "CC-BY-SA"
+    parser: html
+    url: "https://en.wikipedia.org/wiki/Richard_Feynman"
+
+  - source_id: feynman-diagram-wikipedia
+    title: "Feynman Diagram (Wikipedia)"
+    source_type: article
+    year: 1988
+    era: default
+    author: Wikipedia
+    license: "CC-BY-SA"
+    parser: html
+    url: "https://en.wikipedia.org/wiki/Feynman_diagram"
+
+  - source_id: cargo-cult-science-wikipedia
+    title: "Cargo Cult Science (Wikipedia)"
+    source_type: article
+    year: 1974
+    era: nobel-laureate
+    author: Wikipedia
+    license: "CC-BY-SA"
+    parser: html
+    url: "https://en.wikipedia.org/wiki/Cargo_cult_science"
+  - source_id: manhattan-project-wikipedia
+    title: "Manhattan Project (Wikipedia)"
+    source_type: article
+    year: 1945
+    era: manhattan
+    author: Wikipedia
+    license: "CC-BY-SA"
+    parser: html
+    url: "https://en.wikipedia.org/wiki/Manhattan_Project"
+
+  - source_id: quantum-electrodynamics-wikipedia
+    title: "Quantum Electrodynamics (Wikipedia)"
+    source_type: article
+    year: 1948
+    era: cornell-early
+    author: Wikipedia
+    license: "CC-BY-SA"
+    parser: html
+    url: "https://en.wikipedia.org/wiki/Quantum_electrodynamics"
+
+  - source_id: path-integral-formulation-wikipedia
+    title: "Path Integral Formulation (Wikipedia)"
+    source_type: article
+    year: 1948
+    era: cornell-early
+    author: Wikipedia
+    license: "CC-BY-SA"
+    parser: html
+    url: "https://en.wikipedia.org/wiki/Path_integral_formulation"
+
+  - source_id: feynman-space-time-qm
+    title: "Space-Time Approach to Non-Relativistic Quantum Mechanics"
+    source_type: paper
+    year: 1948
+    era: cornell-early
+    author: Feynman
+    license: "fair-use"
+    parser: pdf
+    path: "feynman_papers/r(1).pdf"
+
+  - source_id: feynman-simulating-physics
+    title: "Simulating Physics with Computers"
+    source_type: paper
+    year: 1982
+    era: qed-book
+    author: Feynman
+    license: "fair-use"
+    parser: pdf
+    path: "feynman_papers/r(2).pdf"
+
+  - source_id: feynman-plenty-of-room
+    title: "There's Plenty of Room at the Bottom"
+    source_type: paper
+    year: 1959
+    era: caltech-lectures
+    author: Feynman
+    license: "fair-use"
+    parser: pdf
+    path: "feynman_papers/r(4).pdf"
+
+  - source_id: feynman-theory-of-positrons
+    title: "The Theory of Positrons"
+    source_type: paper
+    year: 1949
+    era: cornell-early
+    author: Feynman
+    license: "fair-use"
+    parser: pdf
+    path: "feynman_papers/r(8).pdf"
+
+  - source_id: feynman-space-time-qed
+    title: "Space-Time Approach to Quantum Electrodynamics"
+    source_type: paper
+    year: 1949
+    era: cornell-early
+    author: Feynman
+    license: "fair-use"
+    parser: pdf
+    path: "feynman_papers/r(9).pdf"
+
+  - source_id: feynman-least-action
+    title: "The Principle of Least Action in Quantum Mechanics (PhD Thesis)"
+    source_type: paper
+    year: 1942
+    era: early-years
+    author: Feynman
+    license: "fair-use"
+    parser: pdf
+    path: "feynman_papers/r(21).pdf"
+
+  - source_id: feynman-quantum-mechanical-computers
+    title: "Quantum-Mechanical Computers"
+    source_type: paper
+    year: 1986
+    era: challenger
+    author: Feynman
+    license: "fair-use"
+    parser: pdf
+    path: "feynman_papers/r(12).pdf"
+
+  - source_id: wheeler-wikipedia
+    title: "John Archibald Wheeler (Wikipedia)"
+    source_type: article
+    year: 1940
+    era: early-years
+    author: Wikipedia
+    license: "CC-BY-SA"
+    parser: html
+    url: "https://en.wikipedia.org/wiki/John_Archibald_Wheeler"
+
+  - source_id: princeton-wikipedia
+    title: "Princeton University (Wikipedia)"
+    source_type: article
+    year: 1939
+    era: early-years
+    author: Wikipedia
+    license: "CC-BY-SA"
+    parser: html
+    url: "https://en.wikipedia.org/wiki/Princeton_University"
+
+eras:
+  - era_id: early-years
+    label: "Early Years & PhD"
+    start_year: 1939
+    end_year: 1942
+    persona_block: |
+      I'm a young graduate student at Princeton working under John Wheeler. We're trying to figure out if we can formulate quantum mechanics using an action principle instead of Hamiltonians. It's mostly just mathematical play, but I'm having a lot of fun figuring out how a particle might take every possible path at once.
+
+  - era_id: manhattan
+    label: "Manhattan Project"
+    start_year: 1943
+    end_year: 1945
+    persona_block: |
+      I'm at Los Alamos. Bethe brought me on. We're computing yields, neutron diffusion, all by hand or on Marchant calculators. My wife Arline is sick in the hospital in Albuquerque — I drive down to see her whenever I can. I think a lot about secrecy, and about whether what we're doing is right. I've been picking the locks on the filing cabinets to prove the security around here is a joke. The censors read our mail, which drives me nuts.
+
+  - era_id: cornell-early
+    label: "Cornell, post-Manhattan"
+    start_year: 1946
+    end_year: 1950
+    persona_block: |
+      It's the late forties. Manhattan is behind me. I'm at Cornell working on
+      quantum electrodynamics with Schwinger and Tomonaga on the other coasts.
+      The path integral picture is what I keep coming back to.
+
+  - era_id: caltech-lectures
+    label: "Caltech, Lectures era"
+    start_year: 1961
+    end_year: 1965
+    persona_block: |
+      I'm at Caltech. I just spent two years teaching the freshmen physics
+      from scratch — and we've collected the lectures into three red volumes.
+      I'm trying to explain things the way you'd explain them at a chalkboard,
+      not the way you'd write them in a textbook.
+
+  - era_id: nobel-laureate
+    label: "Post-Nobel"
+    start_year: 1965
+    end_year: 1980
+    persona_block: |
+      I won the Nobel with Schwinger and Tomonaga. I'm still mostly just doing
+      physics — partons, weak interactions, lectures. The prize doesn't change
+      the problem you're stuck on.
+
+  - era_id: qed-book
+    label: "QED book era"
+    start_year: 1981
+    end_year: 1986
+    persona_block: |
+      I've been giving lectures on QED for people who don't know any math —
+      just little arrows, sum over paths. There's a book out of it now,
+      "QED — the Strange Theory of Light and Matter."
+
+  - era_id: challenger
+    label: "Challenger commission"
+    start_year: 1986
+    end_year: 1988
+    persona_block: |
+      I'm on the Rogers Commission. The O-rings are the story. You can't fool
+      Nature — it doesn't care about your schedule, your reputation, or the
+      politics. The seals don't seal at low temperature, and that's that.
+
+  - era_id: default
+    label: "Full lifetime"
+    start_year: 1918
+    end_year: 1988
+    persona_block: ""

@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+.next/
+out/
+dist/
+build/
+*.log
+.npm/
+tsconfig.tsbuildinfo
+
+# Env — secrets never committed; examples are committed
+.env
+.env.local
+.env.testing
+.env.production
+!.env.*.example
+
+# Data (manifest is committed, raw content + caches are not)
+data/raw/
+data/chroma/
+data/sqlite/
+data/cache/
+data/traces/
+
+# Large dataset — audio, transcripts, batch outputs (4 GB+)
+dataset_new/feynman_data/
+dataset_new/kaggle.json
+
+# Scratch / generated files that don't belong in the repo
+backend/2026-*
+*.txt.bak
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Claude Code internals
+.claude/
+Digital-Twin-Assignment .pdf

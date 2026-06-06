@@ -1,0 +1,26 @@
+flowchart LR
+    User["User"] -->|text| FE["Next.js Frontend\n(chat / memory / timeline)"]
+    User -.->|voice| FE
+    FE -->|POST /api/chat SSE| Agent["Agent Loop\n(prompts.py + loop.py)"]
+    FE -->|WS /api/voice/ws| LiveProxy["Gemini Live Proxy\n(live/gemini_live.py)"]
+
+    subgraph Backend["FastAPI Backend"]
+        Agent --> RAG["RAG\n(retrieve.py: dense+BM25+RRF)"]
+        Agent --> Mem["Memory\n(short_term + long_term)"]
+        Agent --> Persona["Persona\n(feynman.py + few_shots.json)"]
+        Agent --> Timeline["Timeline\n(era filter + persona block)"]
+        LiveProxy --> RAG
+        LiveProxy --> Mem
+    end
+
+    RAG --> Chroma[("ChromaDB\n• corpus\n• memory_facts\n• session_summaries")]
+    Mem --> SQLite[("SQLite\n• users\n• sessions\n• turns\n• long_term_facts")]
+    Mem --> Chroma
+    Agent -->|stream| Gemini["Gemini API\n(2.5 Flash / Gemma)"]
+    LiveProxy -->|WS| GeminiLive["Gemini Live\n(Native Audio Dialog)"]
+
+    Ingest["Ingestion\n(scripts/ingest_all.py)"] --> Parsers["Parsers\nPDF / HTML / YouTube"]
+    Parsers --> Chunker["Chunker"]
+    Chunker --> Embedder["Embedder\n(diskcache)"]
+    Embedder --> Chroma
+    Manifest[("sources.manifest.yaml")] --> Ingest
